@@ -1,5 +1,10 @@
 [
   {
+    "gameplayTrailer": {
+      "src": "Videos/Trailers/trials-of-the-wild.mp4",
+      "poster": "Videos/Trailers/trials-of-the-wild-poster.webp",
+      "label": "Gameplay Trailer van Trials of the Wild"
+    },
     "id": "bowarrow", "info": "bowarrow-info", "name": "Bow & Arrow Trials", "genre": "VR-boogschieten", "platform": "Meta Quest 3", "role": "Solo developer", "group": "solo", "type": "Schoolproject", "duration": "7 weken", "period": "Sep – nov 2026", "image": "Img/background/trial2background.webp", "imageAlt": "De zon zakt achter een van de landschappen van Bow & Arrow Trials", "gameplay": "Img/Project/tijdelijke-project-pagina-BOW-VR.webp", "gameplayAlt": "Een speelveld met een rij groene bomen in het VR-prototype", "tag": "VR", "summary": "Een VR-boogschietgame waarin je drie verschillende levels speelt. Je schiet op doelen en probeert sneller te zijn dan je tegenstander, die ook met een boog schiet.", "story": "Ik ontwikkelde deze game zelfstandig in Unity 6 voor de Meta Quest 3. Je doorloopt drie boogschietproeven, van een open veld tot een berglandschap. Ik bouwde het boogsysteem, de doelen en de tegenstander.", "contribution": "Als je in VR de pees naar achteren trekt, wil je de spanning in je hand voelen. De trekafstand bepaalt de snelheid van de pijl. Met trillingen in de controller geef ik die kracht ook fysiek terug.", "mechanics": ["VR-interactie", "Haptische feedback", "Enemy AI"], "repo": "https://github.com/ilias195/VR-Game"
   },
   {

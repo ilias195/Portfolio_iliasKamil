@@ -60,13 +60,14 @@
 .audio-section { border:1px solid var(--line); background:var(--panel); padding:15px; }
 .audio-player+.audio-player { margin-top:12px; }
 .audio-player p { margin:5px 0; }
+.audio-player audio { display:block; width:100%; max-width:100%; min-width:0; }
 @media(max-width:900px), (pointer:coarse) and (max-width:1366px) {
   .mechanic-layout { grid-template-columns:minmax(0,1fr); gap:24px; }
   .mechanic-video { width:100%; max-width:700px; margin-inline:auto; }
   .bowarrow .mechanic-video { max-width:800px; }
 }
 @media (pointer:coarse), (max-width:900px) {
-  .mechanic-tab,.level-tab,.copy-code,.recording-control { min-height:44px; }
+  .mechanic-tab,.level-tab,.copy-code,.recording-control,.code-header,.github-code-btn { min-height:44px; }
 }
 @media(max-width:580px) {
   .technical { padding-block:24px 48px; }
