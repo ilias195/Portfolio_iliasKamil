@@ -219,6 +219,14 @@ main:focus { outline: none; }
 .case-media { border:1px solid var(--line); background:var(--panel); margin:26px 0 32px; }
 .case-media img,.case-media video,.team-photo img { width:100%; }
 .case-media video { height:auto; }
+.case-media .portrait-video {
+  aspect-ratio:9/16;
+  max-height:min(76vh,46rem);
+  max-height:min(76svh,46rem);
+  object-fit:contain;
+  background:#000;
+}
+.case-media .portrait-video:fullscreen { height:100%; max-height:none; }
 .gameplay-trailer { padding-top:clamp(18px,3vw,30px); margin:28px 0; border-top:1px solid var(--line); }
 .gameplay-trailer h2 { margin:0 0 16px; }
 .gameplay-trailer video {

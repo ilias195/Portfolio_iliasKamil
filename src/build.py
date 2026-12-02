@@ -53,6 +53,23 @@ def projects_index():
     return f'''<section class="archive-top scene-surface"><div class="wrap">{label('Projectarchief')}<h1>Mijn projecten<span class="accent-dot">.</span></h1><p class="lead">Van een VR-boog tot een gamejam in Kopenhagen.</p><p>Bekijk mijn games, speelbeelden en de code achter de mechanics.</p></div></section><section class="archive-list wrap" aria-label="Projectoverzicht"><div class="filter-row"><div class="filter-buttons" role="group" aria-label="Projecten filteren">{buttons}</div><span class="archive-count" role="status" data-project-count>5 projecten</span></div><div class="project-grid">{''.join(card(project) for project in PROJECTS)}</div></section>'''
 
 
+def project_media(project):
+    if not project.get('gameplay'):
+        return ''
+    poster = escape(project['gameplay'], quote=True)
+    if video := project.get('video'):
+        media_label = escape(project.get('videoLabel', 'Trailer'), quote=True)
+        name = escape(project['name'], quote=True)
+        layout = ' class="portrait-video"' if project.get('portraitVideo') else ''
+        media = f'<video{layout} controls playsinline preload="none" poster="{poster}" aria-label="{media_label} van {name}"><source src="{escape(video, quote=True)}" type="video/mp4"></video>'
+        symbol = 'film'
+    else:
+        media_label = 'Projectbeeld'
+        media = f'<img src="{poster}" loading="lazy" alt="{escape(project["gameplayAlt"], quote=True)}">'
+        symbol = 'image'
+    return f'<div class="case-media"><span class="media-label">{icon(symbol)} {media_label}</span>{media}</div>'
+
+
 def project_page(project):
     name = escape(project['name'])
     facts = [('Rol',project['role']),('Engine','Unity 6 · C#'),('Platform',project['platform']),('Duur',project['duration']),('Context',project['type']),('Periode',project['period'])]
@@ -73,15 +90,9 @@ def project_page(project):
       </video>
     </section>'''
 
-    if 'video' in project:
-        media = f'<video controls playsinline preload="none" poster="{project["gameplay"]}" aria-label="Trailer van {name}"><source src="{project["video"]}" type="video/mp4"></video>'
-        media_label = 'Trailer'
-    else:
-        media = f'<img src="{project["gameplay"]}" loading="lazy" alt="{escape(project["gameplayAlt"], quote=True)}">'
-        media_label = 'Projectbeeld'
     team = '<figure class="team-photo"><img src="Img/TeamPhotoKopenHagen.webp" loading="lazy" alt="Ons team op de gamejam in Kopenhagen"><figcaption>Met mijn team tijdens de gamejam in Kopenhagen.</figcaption></figure>' if project['id'] == 'nirvana' else ''
     return f'''<section class="case-head"><div class="wrap"><a class="breadcrumb" href="myprojects.html">{icon('folder')} Projectarchief</a><div class="case-head-grid"><div>{label(project['genre'])}<h1>{name}<span class="accent-dot">.</span></h1><p class="lead">{project['summary']}</p><div class="actions"><a class="button primary" href="{project['info']}.html">{icon('code')} Mijn bijdrage</a>{trailer_link}{play}</div></div><div class="case-cover"><img src="{project['image']}" alt="{escape(project['imageAlt'],quote=True)}"></div></div></div></section>
-    <div class="wrap case-body"><aside><h2>Projectgegevens</h2><dl>{facts_html}</dl><a class="text-link" target="_blank" rel="noopener" href="{project['repo']}">{icon('git')} GitHub-repository</a></aside><div class="case-article">{label('Ontwikkeling')}<h2>Over het project<span class="accent-dot">.</span></h2><p>{project['story']}</p>{trailer_section}<div class="case-media"><span class="media-label">{icon('film' if 'video' in project else 'image')} {media_label}</span>{media}</div>{team}<h2>Mijn bijdrage<span class="accent-dot">.</span></h2><p>{project['contribution']}</p><div class="tags">{''.join(f'<span>{tag}</span>' for tag in project['mechanics'])}</div><a class="button secondary" href="{project['info']}.html">{icon('code')} Bekijk de mechanics</a></div></div>'''
+    <div class="wrap case-body"><aside><h2>Projectgegevens</h2><dl>{facts_html}</dl><a class="text-link" target="_blank" rel="noopener" href="{project['repo']}">{icon('git')} GitHub-repository</a></aside><div class="case-article">{label('Ontwikkeling')}<h2>Over het project<span class="accent-dot">.</span></h2><p>{project['story']}</p>{trailer_section}{project_media(project)}{team}<h2>Mijn bijdrage<span class="accent-dot">.</span></h2><p>{project['contribution']}</p><div class="tags">{''.join(f'<span>{tag}</span>' for tag in project['mechanics'])}</div><a class="button secondary" href="{project['info']}.html">{icon('code')} Bekijk de mechanics</a></div></div>'''
 
 
 def write(filename, html):
